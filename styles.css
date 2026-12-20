@@ -1,0 +1,135 @@
+@layer reset, base, components;
+
+@layer reset {
+  html {
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body,
+  main,
+  figure,
+  img,
+  h1,
+  p,
+  a {
+    box-sizing: border-box;
+  }
+
+  body,
+  figure,
+  h1,
+  p {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+}
+
+@layer base {
+  :root {
+    --bg-sand: #1f201e;
+    --ink: #ecebe6;
+    --ink-muted: #a6a59e;
+    --accent: #d8d5c9;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+    color-scheme: dark;
+  }
+
+  @media (forced-colors: active) {
+    :root {
+      --bg-sand: Canvas;
+      --ink: CanvasText;
+      --ink-muted: CanvasText;
+      --accent: LinkText;
+    }
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background-color: var(--bg-sand);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .visually-hidden {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .gallery {
+    min-block-size: 100dvh;
+    display: grid;
+    place-items: center;
+  }
+
+  .gallery figure {
+    inline-size: 100%;
+    block-size: 100dvh;
+    display: grid;
+    place-items: center;
+  }
+
+  .gallery img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    object-position: center;
+    aspect-ratio: 4 / 3;
+  }
+
+  .not-found {
+    min-block-size: 100dvh;
+    display: grid;
+    place-content: center;
+    gap: 0.75rem;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .not-found-code {
+    font-family: var(--font-mono);
+    font-size: clamp(3.5rem, 2rem + 5vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink-muted);
+  }
+
+  .not-found h1 {
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .not-found p {
+    color: var(--ink-muted);
+  }
+}
